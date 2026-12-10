@@ -1,0 +1,42 @@
+UM ECOBOX / REPACK - RECENT ADJUSTMENTS REVIEW (VERSION 49)
+Review date: 3 December 2026, Malaysia time
+
+SCOPE
+At the owner's clarification, this final review covers only the recent
+adjustments. The earlier full assignment review remains in
+REQUIREMENT-REVIEW-v46.txt; this is not a new line-by-line audit of the whole
+assignment. The Java backend, plain-array/text-file storage, role menus and
+AI features were retained.
+
+RECENT ADJUSTMENTS - CHECKED
+1. Committee Students block: directly below Boxes out now in the left column.
+   Its content/actions were preserved. Desktop 1280px and phone 390px were
+   checked; neither layout has page-width overflow.
+2. PIC contact: +6011-63108100 in saved data, new-data seeds and demo defaults.
+   Call and WhatsApp links use 601163108100. The live API, footer and blocked
+   account's contact actions were checked. No message or call was sent.
+3. Walking starting points: Nursing (Faculty of Medicine) is removed from both
+   map and student selectors. Both contain 22 places, with Faculty of Medicine
+   retained. Walking estimates and map navigation still work.
+
+SUPPORTING CHECKS
+Java 17-compatible compilation and the TypeScript/production frontend build
+passed. The ZIP contains the current compiled Java JAR and rebuilt website.
+The source and built files match the changes verified in the browser.
+Local credentials, student accounts, loans and inventory were preserved.
+Setup-help wording and README paths were corrected for the optional batch
+files removed earlier and the updated-txt documentation folder.
+
+CONFIGURATION
+Real Gemini/Gmail credentials remain in backend environment/.env settings,
+as previously requested. The assignment's literal config.txt key-storage
+wording remains a documented difference in the earlier review.
+The ZIP excludes the real .env and private return photos, mail/chat histories,
+installed dependencies, caches and compiler output. It includes placeholder
+.env.example files and defaults to mock external services until configured.
+Actual camera access, Gmail delivery, Gemini accuracy and the evaluator's IDE
+remain device/provider/submission checks, not claims made by this UI review.
+
+START
+Extract the whole UM-EcoBox folder and run start-ecobox.bat with JDK 17+.
+See SETUP-MULTI-KK.txt in this folder for the configuration instructions.

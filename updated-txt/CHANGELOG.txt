@@ -1,0 +1,46 @@
+UM EcoBox / RePACK - current refinements
+
+Version 49: final assignment review and current refinements
+- Moved Students directly below Boxes out now in the left committee column.
+- Updated the saved/default/demo PIC to +6011-63108100; call and WhatsApp
+  links use that number, including blocked-account contact actions.
+- Rechecked the 22 campus starting points, with Nursing removed.
+- Fixed setup-helper instructions after the optional batch files were removed.
+- Re-ran backend/assignment regressions and desktop/phone UI checks.
+- See REQUIREMENT-REVIEW-v49.txt for current evidence and remaining checks.
+
+Version 48: latest project download
+- Removed the separate Nursing (Faculty of Medicine) starting-point option.
+- Retained Faculty of Medicine and the other 21 campus starting points.
+- Included the rebuilt frontend, the current updated-txt notes folder and the
+  removal of the optional key-entry/edit batch launchers.
+- Kept private environment settings and return photos outside the release ZIP.
+
+Version 47: original-structure comparison and cleanup
+- Retained original application, Java and documentation folder names and all
+  original paths except the intentional FacultiesTool-to-CollegesTool replacement.
+- Moved the private Gemini setup helper into java/src/ecobox and updated its
+  existing Windows launcher. Credential behavior is unchanged.
+- Archived obsolete result snapshots, historical update notes, temporary server
+  logs, compiler output and the Vite cache outside the project.
+- Kept current source, tests, dependencies, prebuilt GUI, data, return photos,
+  migration backups, environment placeholders and private local credentials.
+- Removed a duplicate ignore rule that incorrectly hid the frontend .env.example.
+
+Completed refinements retained
+- Original homepage design, requested three-line menu and revised RePACK copy.
+- Responsive four-step walkthrough, reveal cards and readable dark green cards.
+- 13 KK registration choices and 11 participating hubs; no KK9/KK13 hubs.
+- Cross-hub borrowing/returns, adjustable inventory and 110 initial active boxes.
+- Exact KK transaction/impact counts and all-college participation rankings.
+- Campus walking starting points, full place names, navigation and hub stock.
+- Profile avatars, saved daily reminder preference and compact dashboard spacing.
+- Floating Ask EcoBox chat, memory/history, AIHelper gateway and usable fallbacks.
+- Gemini container-presence photo checks with explicit local mock mode.
+- Automatic borrowing emails with exact deadlines and calendar links/downloads.
+- Daily reminders/overdue warnings, correct overdue counts and committee returns.
+- Backend environment credentials, ignored .env and placeholder examples.
+
+REQUIREMENT-REVIEW-v46.txt contains the full functional review and remaining
+external/device/IDE checks. STRUCTURE-COMPARISON.txt describes the cleanup and
+the intentional differences from the original ZIP.

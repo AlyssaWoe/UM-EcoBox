@@ -1,0 +1,187 @@
+/* These styles stay local to the four lunchbox disclosures. */
+.ecobox-benefit-box {
+  overflow: visible;
+  border: 2px solid var(--color-ink);
+  border-radius: 30px;
+  background: linear-gradient(145deg, #fbfaf6, #d7d9d1);
+  box-shadow: 0 6px 0 #c4c9be, 0 12px 18px -16px rgb(19 37 27 / 0.5);
+}
+
+.ecobox-benefit-lid {
+  position: relative;
+  display: flex;
+  min-height: 238px;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 16px;
+  padding: 28px 32px 24px;
+  border: 5px solid var(--color-ink);
+  border-radius: 28px;
+  background: var(--color-ink);
+  color: var(--color-paper);
+  box-shadow: inset 0 0 0 1px rgb(244 241 234 / 0.28), inset 0 -8px 0 rgb(0 0 0 / 0.12);
+  list-style: none;
+  cursor: pointer;
+  transform-origin: top center;
+  transition: transform 220ms ease, box-shadow 220ms ease;
+}
+
+.ecobox-benefit-lid::-webkit-details-marker {
+  display: none;
+}
+
+.ecobox-benefit-lid::marker {
+  content: '';
+}
+
+.ecobox-benefit-lid:hover {
+  box-shadow: inset 0 0 0 1px var(--color-lime), inset 0 -8px 0 rgb(0 0 0 / 0.12);
+}
+
+.ecobox-benefit-lid:focus-visible {
+  outline: 3px solid var(--color-leaf);
+  outline-offset: 5px;
+  border-radius: 28px;
+}
+
+.ecobox-benefit-brand {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--color-lime);
+}
+
+.ecobox-benefit-title {
+  max-width: 24ch;
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(25px, 3vw, 34px);
+  font-weight: 500;
+  line-height: 1.12;
+  letter-spacing: -0.025em;
+  color: var(--color-paper);
+}
+
+.ecobox-benefit-handle {
+  position: absolute;
+  top: 25px;
+  right: 32px;
+  width: 42px;
+  height: 17px;
+  border: 3px solid var(--color-lime);
+  border-bottom-width: 5px;
+  border-radius: 12px 12px 5px 5px;
+  box-shadow: 0 3px 0 rgb(0 0 0 / 0.2);
+}
+
+.ecobox-benefit-action {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--color-lime);
+}
+
+.ecobox-benefit-toggle {
+  display: grid;
+  width: 27px;
+  height: 27px;
+  place-items: center;
+  border: 1px solid rgb(213 240 106 / 0.45);
+  border-radius: 50%;
+}
+
+.ecobox-benefit-toggle svg {
+  transition: transform 220ms ease;
+}
+
+.ecobox-benefit-clip {
+  position: absolute;
+  top: calc(50% - 19px);
+  width: 12px;
+  height: 38px;
+  border: 2px solid var(--color-ink);
+  border-radius: 5px;
+  background: linear-gradient(90deg, #bcc4b6, #f4f1ea, #bcc4b6);
+}
+
+.ecobox-benefit-clip-left {
+  left: -10px;
+}
+
+.ecobox-benefit-clip-right {
+  right: -10px;
+}
+
+.ecobox-benefit-interior {
+  margin: 0 12px 12px;
+  padding: 25px 20px;
+  border: 1px solid #aab4a4;
+  border-radius: 9px 9px 20px 20px;
+  background: var(--color-card);
+  box-shadow: inset 0 3px 8px rgb(19 37 27 / 0.09);
+  color: var(--color-ink-2);
+}
+
+.ecobox-benefit-interior p {
+  margin: 0;
+  font-size: 16px;
+  line-height: 1.65;
+}
+
+.ecobox-benefit-close-label {
+  display: none;
+}
+
+.ecobox-benefit-box[open] .ecobox-benefit-lid {
+  transform: perspective(900px) rotateX(7deg) translateY(-5px);
+}
+
+.ecobox-benefit-box[open] .ecobox-benefit-interior {
+  animation: ecobox-benefit-reveal 220ms ease-out;
+}
+
+.ecobox-benefit-box[open] .ecobox-benefit-open-label {
+  display: none;
+}
+
+.ecobox-benefit-box[open] .ecobox-benefit-close-label {
+  display: inline;
+}
+
+.ecobox-benefit-box[open] .ecobox-benefit-toggle svg {
+  transform: rotate(45deg);
+}
+
+@keyframes ecobox-benefit-reveal {
+  from { opacity: 0; transform: translateY(-7px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@media (max-width: 639px) {
+  .ecobox-benefit-lid {
+    min-height: 216px;
+    padding-right: 24px;
+    padding-left: 24px;
+  }
+
+  .ecobox-benefit-interior {
+    padding: 22px 14px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ecobox-benefit-lid,
+  .ecobox-benefit-toggle svg {
+    transition: none;
+  }
+
+  .ecobox-benefit-box[open] .ecobox-benefit-lid {
+    transform: none;
+  }
+
+  .ecobox-benefit-box[open] .ecobox-benefit-interior {
+    animation: none;
+  }
+}

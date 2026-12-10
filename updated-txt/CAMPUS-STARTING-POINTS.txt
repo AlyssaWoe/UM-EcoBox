@@ -1,0 +1,36 @@
+WALKING ORIGIN GEOGRAPHY
+
+The 22 starting-point labels are configured in ai-studio-app/src/lib/startingPoints.ts.
+Landmarks use full names followed by their abbreviations, including Kompleks
+Perdanasiswa (KPS), Dewan Tunku Canselor (DTC), Institute for Advanced Studies
+(IAS), Akademi Pengajian Islam (APIUM) and Akademi Pengajian Melayu (APM).
+https://ias.um.edu.my/
+https://www.um.edu.my/academies
+Faculty locations use the Faculty of prefix. The separate Nursing option was
+removed at the owner's request. Faculty names were checked against UM's faculty directory:
+https://www.um.edu.my/faculties
+They are geography only; no faculty account fields or rankings were reintroduced.
+Coordinates represent building/area centres and support estimated walking distances,
+not exact entrance-to-entrance routes. Google Maps handles separate navigation.
+
+Academic centres are retained from the campus.ts geography in the user's original
+UM-EcoBox-Updated-v4.zip.
+
+UM's campus map and place names:
+https://www.um.edu.my/campus-map
+UM Arena facility:
+https://pusatsukan.um.edu.my/facility
+
+Landmark coordinates checked against OpenStreetMap/Nominatim on 2026-12-02:
+UM Central - node 10112911516
+KPS / Kompleks Perdanasiswa - node 9271020817
+IAS / Institut Pengajian Termaju - way 1031937364
+UM Arena - way 1213514966
+DTC / Dewan Tunku Canselor - way 278144675
+UM Library / Perpustakaan Utama - way 263611204
+https://www.openstreetmap.org/copyright
+https://nominatim.openstreetmap.org/
+
+These are static coordinates. No geocoding request or new API key is needed when
+a user selects a starting point. Device location is only used through the existing
+location feature and is not saved.

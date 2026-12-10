@@ -1,0 +1,116 @@
+/* Scoped menu styles must not establish the order of the original Tailwind layers. */
+.landing-menu-trigger {
+  display: grid;
+  width: 32px;
+  height: 40px;
+  flex: none;
+  place-items: center;
+  border: 1px solid var(--color-line-strong);
+  border-radius: 50%;
+  background: var(--color-card);
+  color: var(--color-ink);
+  transition: background-color 160ms ease;
+}
+
+.landing-menu-trigger:hover,
+.landing-menu-trigger[aria-expanded="true"] {
+  background: var(--color-lime);
+}
+
+.landing-section-menu {
+  position: fixed;
+  z-index: 60;
+  top: calc(var(--header-h) + 8px);
+  left: max(16px, calc((100vw - 1240px) / 2 + 24px));
+  width: min(352px, calc(100vw - 32px));
+  max-height: calc(100dvh - var(--header-h) - 108px - env(safe-area-inset-bottom));
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  border: 1px solid var(--color-line);
+  border-radius: 22px;
+  background: var(--color-card);
+  color: var(--color-ink);
+  box-shadow: 0 20px 60px -20px rgb(19 37 27 / 0.35);
+}
+
+.landing-section-menu-heading {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  padding: 20px 22px 16px;
+  border-bottom: 1px solid var(--color-line);
+  font-size: 16px;
+}
+
+.landing-section-menu a {
+  display: block;
+  min-height: 44px;
+  padding: 12px 14px;
+  border-radius: 13px;
+  font-size: 14px;
+  line-height: 1.4;
+  font-weight: 500;
+  text-decoration: none;
+}
+
+.landing-section-menu a:hover {
+  background: var(--color-paper-2);
+}
+
+.landing-section-menu a[aria-current="location"] {
+  background: var(--color-lime-2);
+  color: var(--color-ink);
+}
+
+/* Laptop-only navigation changes leave the phone menu layout intact. */
+.landing-menu-item-icon {
+  display: none;
+}
+
+@media (max-width: 767.98px) {
+  .landing-menu-desktop-only {
+    display: none;
+  }
+}
+
+@media (min-width: 768px) {
+  .landing-section-menu a {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .landing-menu-item-icon {
+    display: block;
+    flex: none;
+    color: var(--color-ink-2);
+  }
+}
+
+/* Group existing destinations without changing the homepage sections. */
+.landing-menu-group {
+  margin: 4px 0;
+}
+
+.landing-menu-group-title {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 14px 8px;
+  color: var(--color-ink);
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.landing-menu-subsections {
+  margin: 0 0 4px 22px;
+  padding: 0 0 0 12px;
+  border-left: 1px solid var(--color-line-strong);
+  list-style: none;
+}
+
+.landing-section-menu .landing-menu-subsections a {
+  min-height: 40px;
+  padding: 10px 12px;
+}

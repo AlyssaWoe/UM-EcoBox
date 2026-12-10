@@ -1,0 +1,169 @@
+UM ECOBOX / REPACK — MULTI-KK SETUP
+
+QUICK START
+1. Install JDK 17 or newer. The prebuilt website is included in this ZIP.
+2. Extract the whole UM-EcoBox folder and double-click start-ecobox.bat.
+3. The launcher compiles the existing Java application and opens http://localhost:8765.
+   If the port is busy, the Java server tries the next available port.
+4. No keys are required for local testing. The default EXTERNAL_SERVICES_MODE is mock.
+   Email messages are saved in java/mail_outbox/*.txt. Return images receive an explicitly
+   labelled mock result; they have NOT been checked by Gemini.
+5. Use the original evaluator accounts and ecobox123 demo password for local evaluation.
+   Existing demo users retain their stored passwords. Newly registering students use their
+   UM student email and choose KK1 through KK13. Do not use evaluator accounts for live users.
+
+ENABLE REAL GMAIL AND GEMINI
+Copy .env.example to .env in the UM-EcoBox project root. Never commit or share .env.
+Fill these backend values:
+  EXTERNAL_SERVICES_MODE=live
+  GMAIL_USER=<your Gmail address>
+  GMAIL_APP_PASSWORD=<your Gmail App Password, not the normal Google password>
+  SMTP_HOST=smtp.gmail.com
+  SMTP_PORT=465
+  EMAIL_FROM=<the same Gmail sender address>
+  GEMINI_API_KEY=<your Google AI Studio API key>
+  GEMINI_MODEL=gemini-3.5-flash-lite
+Restart Java after changing credentials. The Gemini model is configurable if your project
+uses another available Flash-Lite version. Gmail App Passwords require 2-Step Verification
+and may be unavailable on some managed school/work accounts. This SMTP sender uses implicit
+TLS on port 465; it does not implement STARTTLS on port 587.
+
+Google Calendar links and .ics downloads need NO API key and NO OAuth setup. The student
+chooses whether to add the event. The event contains the exact persisted due instant,
+formatted as UTC inside the ICS and MYT in the borrowing email.
+
+MOCK AND FAILURE TESTING
+EXTERNAL_SERVICES_MODE=mock means no Gmail or Gemini requests are made.
+MOCK_IMAGE_RESULT=container accepts a valid JPEG with a clearly disclosed mock response.
+MOCK_IMAGE_RESULT=no-container rejects it. MOCK_IMAGE_RESULT=error simulates a service outage.
+In live mode, an absent key, outage, blocked model reply or malformed result does NOT approve
+an image or complete the return. The rest of the website continues to work. Students can
+retry or ask the committee for help. Live mail failures leave a persisted retry entry; they
+do not undo the student's borrowing. The existing minute job retries pending confirmations. After AUTO_EMAIL_HOUR (Malaysia
+time), it also checks for newly due daily reminders and retries failed sends; the
+persisted record/day log prevents duplicates. Keep Java running for this schedule.
+A crash after SMTP accepts a message but before its status is saved may cause one duplicate
+email on retry (at-least-once delivery).
+
+KK HUBS AND DATA MIGRATION
+All 13 residential colleges can register. KK1–KK8 and KK10–KK12 are the 11 participating
+hubs. KK9 and KK13 have no hubs; their students borrow and return at other hubs.
+The initial target is 10 total containers per participating hub, including borrowed boxes
+(110 total across 11 hubs). Retired stock is excluded from the current inventory total
+but retained in the data for history. INITIAL_KK_STOCK
+changes the first-time target only. The committee's stock form adjusts availability later.
+Cross-hub returns move the container to the return hub. A withdrawn container is kept in
+history. Checked-out containers cannot be removed by reducing available stock.
+Hub coordinates reuse the project's existing college coordinates. Confirm the exact counter
+positions, names and opening hours before live operation. Edit java/locations.txt while
+Java is stopped; stock is recalculated from the actual containers on restart.
+
+On the first upgrade, Java backs up existing user/container/location/college/record text
+files to java/migration_backup_v21/. It preserves names, password hashes, points and history.
+An old faculty value cannot establish a student's residence, so it becomes UNASSIGNED.
+These students choose their KK in Profile before borrowing. No arbitrary KK is assigned.
+The schema_version.txt marker prevents a restart from resetting manually adjusted stock.
+Historical pilot records are archived after the v32 migration and excluded from current
+KK totals and student history. Original files and container-code mappings are preserved
+locally in java/migration_backup_v32; this private backup is not included in the ZIP.
+WS inventory is renamed to complete KK codes. Old WS/numeric codes no longer borrow.
+Still-open old loans keep their dates/status and receive a matching participating hub.
+Blocked accounts retain their day-10/PIC workflow. A PIC receipt returns inventory to the
+original participating borrowing hub, or KK1 when the old borrowing point is no longer active.
+
+FILE FORMATS (UTF-8, | separated)
+users.txt: STUDENT|id|name|email|kkCode|points|plasticG|cycles|status|passwordHash
+           ADMIN|id|name|email|groupCode|adminRole|phone|passwordHash
+containers.txt: containerId|AVAILABLE/IN_USE/WITHDRAWN|cycles|currentHubLocId
+locations.txt: locId|name|kkCode|lat|lng|availableStock|openHours
+colleges.txt: code|name|lat|lng|borrowed|returned|hub
+records.txt: recordId|userId|containerId|borrowLoc|returnLoc|borrowTime|dueTime|returnTime|photoHash|status
+borrow_email_outbox.txt: recordId|recipient|subject|body|PENDING/SENDING/SENT/MOCK|attempts|retryAt|lastError
+student_preferences.txt: userId|emailUpdates (true/false; default true)
+return_checks.txt: recordId|checkedAt|verificationJson
+Outbox/audit fields use the existing TxtCodec escape format for pipes and newlines.
+Photos stay in java/return_photos/ for the existing committee gallery.
+Participation rankings and reports now use KK, not faculty. Published counts are derived
+from the saved records. All application state still uses plain Java arrays and text files.
+Participation rankings include all 13 KKs, even with zero returns or no students.
+Homepage and Map show the full list; ties are ordered by KK number.
+
+RUN THE INCLUDED CHECKS
+Install Python 3 and JDK 17+ and run from the project root:
+  python tests/run_workflow_tests.py
+The runner compiles Java with --release 17 and uses isolated temporary data. It never uses
+real provider credentials, changes the project's database, or sends external emails.
+A local HTTP fixture checks the Gemini request and response contract. Tests include all-KK
+registration, borrowing, cross-hub returns, stock controls, calendars, email queues,
+photo rejection, replay detection, missing keys, late/block rules and persistence.
+Results are saved to tests/WORKFLOW-RESULTS.txt. Real Gmail delivery and the accuracy of
+Gemini recognition still need a short live check after you supply credentials.
+
+Additional KK consistency checks:
+  python tests/run_kk_consistency_tests.py
+These use isolated temporary files and mock services. The report is saved to
+tests/KK-CONSISTENCY-RESULTS-v32.txt. To run the browser GPS/demo fixture, start the frontend
+development server and open /tests/kk-updates.html, then press Run KK checks. It uses
+synthetic GPS and a restored browser-data snapshot, not your real device location.
+
+WALKING DISTANCES
+Choose Walking distance from on Map or the student dashboard, or press Use my location.
+The 22 available faculties and campus landmarks can be starting points; the 11
+participating KK hubs display estimated walking distance and minutes. No maps API
+key is required. A manual start remains in memory
+while navigating pages and resets on reload. Google Maps opens the actual walking
+navigation separately through each hub's directions button.
+
+PROFILE PHOTO AND DASHBOARD CHAT
+Open the circular profile icon, choose a profile photo and press Save settings.
+The same photo appears in the header. A default avatar appears until a photo is saved.
+Walking distance from and Borrow / return hub share one card on the dashboard.
+Press the floating Ask EcoBox bubble to open assistance; the minus button or Escape
+minimizes it while retaining the conversation and draft. No new configuration is needed.
+
+BUILD THE FRONTEND WHEN EDITING SOURCE
+  cd ai-studio-app
+  npm install
+  npm run build
+The Java server serves ai-studio-app/dist and every API. No new backend framework, database
+or external Java library was introduced. The Scanner console, abstract User hierarchy,
+student/admin roles, custom exceptions, reports, chat tools, points and photo gallery remain.
+All new AI image requests pass through AIHelper.ask(String) and HttpURLConnection; JSON is
+built/read with Java string methods. config.txt keeps only non-secret settings and an empty
+API_KEY placeholder. Your updated environment-variable requirement takes precedence over
+the earlier assignment instruction to keep a real key in config.txt.
+
+SECURITY AND DELIVERY
+.env, SMTP local files, runtime email/photo/chat/audit data and migration backups are
+.gitignored. The supplied .env.example contains placeholders only. No Gemini or Gmail
+credentials are placed in frontend source or public API responses. Unused unauthenticated
+serverless AI/email proxies are disabled: live integrations run through the Java backend.
+The default Java bind address is 127.0.0.1. BIND_ADDRESS can be set explicitly for a later
+hosted/LAN deployment. Keep a copy of your data before replacing an older installation.
+Original docs/handoff files are historical design references; this guide describes the
+current implementation. No live site has been published by this update.
+
+OFFICIAL INTEGRATION REFERENCES
+Gemini Flash-Lite model: https://aistudio.google.com/docs/models/gemini-3.5-flash-lite
+Gemini generateContent: https://aistudio.google.com/api-reference/generate-content/generate-content
+Structured output: https://aistudio.google.com/docs/structured-output
+API keys: https://aistudio.google.com/docs/api-key
+Gmail SMTP: https://developers.google.com/workspace/gmail/imap/imap-smtp
+Gmail App Passwords: https://support.google.com/accounts/answer/185833
+ICS import: https://support.google.com/calendar/answer/37118
+UM residential college list: https://hep.um.edu.my/accommodation
+
+VERSION 46 REQUIREMENT REVIEW
+Read REQUIREMENT-REVIEW-v46.txt for the checklist, fixes, validation and limitations.
+Profile email preferences are saved by Java and survive restarts. Disabling daily
+reminders does not disable borrowing confirmation/calendar emails or overdue blocking.
+Profile photos and display preferences remain on the current device. Announcements
+are not currently sent; their preference is explicitly marked for future use.
+
+The assignment says to store an AI key in config.txt, but the owner explicitly
+requires environment variables and .env. This version keeps that security choice.
+Non-secret settings remain in config.txt; real Gemini/Gmail values never belong
+in that file, the frontend or a submitted ZIP.
+
+The Java 17-compatible build and both Scanner roles were tested. java/README.txt
+has NetBeans/existing-source instructions; a NetBeans UI run is not claimed.

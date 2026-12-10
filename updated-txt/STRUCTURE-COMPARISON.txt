@@ -1,0 +1,216 @@
+UM ECOBOX - ORIGINAL STRUCTURE COMPARISON (VERSION 47)
+Source ZIP: C:\Users\kwonz\Downloads\UM-EcoBox-Updated-v4.zip
+Final working folder: C:\Users\kwonz\Documents\Codex\2026-12-02\re-a\work\ecobox-navigation\UM-EcoBox
+
+CONCLUSION
+The original UM-EcoBox root, application/backend/documentation directory names, original launcher names and original file formats are retained. 140 of 141 original file paths exist in the final working folder. There are no accidentally missing original files or misnamed Java classes.
+
+The file list is intentionally not identical: FacultiesTool.java was replaced by CollegesTool.java to meet the approved removal of faculty tracking and the move to KK tracking. Required additions implement the completed refinements. Restoring the obsolete faculty tool would reintroduce an unnecessary class; it has not been restored.
+
+ORIGINAL BASE STRUCTURE RETAINED
+UM-EcoBox/
+  README.md
+  start-ecobox.bat
+  install-daily-reminders.bat
+  ai-studio-app/
+    src/components/, src/components/agent/, src/components/maps/
+    src/landing/, src/lib/, src/pages/, src/App.tsx, src/main.tsx
+    public/, scripts/, api/
+    index.html, package.json, package-lock.json, tsconfig.json
+    vite.config.ts, vercel.json, README.md, .gitignore, .env.example
+  java/
+    src/ecobox/, ecobox.jar, README.txt, run.bat, run.sh
+    reminders-task.bat and the original .txt/.json application file names
+  docs/handoff.html and docs/handoff.pdf
+
+ISSUES FIXED
+1. SetupGemini.java was outside the backend source tree. It is now java/src/ecobox/SetupGemini.java with package ecobox. INSERT-GEMINI-KEY.bat uses the new path and still runs from the project root; key input/save logic is unchanged.
+2. A duplicate frontend .gitignore rule was hiding .env.example. The placeholder example is now correctly exempted; real .env files remain ignored.
+3. The frontend example listed obsolete serverless AI/mail settings. It now points Gemini/Gmail configuration to the project-root backend .env example.
+4. Archived 13 superseded test result snapshots, 10 temporary server log files, the cumulative MENU-UPDATE.txt history, java/out compiler output and the Vite cache outside the project. Replaced the long update-history file with a short CHANGELOG.txt.
+5. Active temporary server logs now go to work/ecobox-local-logs, rather than cluttering the project. The website was restarted at the same local address.
+
+PRESERVED IMPORTANT ADDITIONS
+- New backend classes for email/calendar, Gemini photo checks, secure environment settings, KK migration/tracking and saved notification preferences.
+- New React components for the menu, calendars, KK selection/stock, walking controls, avatar and floating chat, plus their .ts/.tsx/.css files.
+- Root .env.example/.gitignore, setup instructions, current requirement review, private key-entry/edit launchers and campus-place documentation.
+- Current Java/Python regression runners and browser fixtures; tests/README.txt identifies the seven current result files. Older v31/v32-named result files remain because current runners still write them.
+- Installed node_modules and production dist: dependencies are required for local development/preview; dist lets Java serve the website without rebuilding.
+- Private .env, current data, chat/email records, return photos, required migration backups and all original HTML/PDF/SVG assets.
+
+FILE FORMATS / REQUIRED SCHEMA DIFFERENCES
+- All 140 retained original paths passed their file-format/UTF-8 checks; JSON, SVG, PDF and JAR files are valid. No original source extension or directory was renamed.
+- users.txt keeps its original 8-field admin/10-field student pipe-delimited format; the former faculty value is now the KK code.
+- records.txt remains ten pipe-delimited fields. Existing history and legacy-archive status are preserved.
+- locations.txt and colleges.txt remain seven pipe-delimited fields. There are now 11 participating hubs and 13 KK entries.
+- containers.txt remains pipe-delimited text but has one required extra hubLocId field (four fields instead of three). This must remain for cross-hub operations.
+- Container storage contains 112 historical rows: 110 active boxes and two withdrawn rows retained for history. The displayed total correctly counts only 110 active boxes.
+- .env/.env.example remain key=value text. The live .env and database hashes are unchanged by this cleanup.
+
+VALIDATION
+- 132 existing application/test code files verified byte-for-byte unchanged through cleanup; setup-helper logic differs only by its package declaration and location.
+- 14 original paths are byte-identical to v4; 126 retain their refined contents. Original v4 code was not copied over the updated project.
+- All 61 backend Java files compile with --release 17. The relocated source-file key helper runs --help without reading/changing credentials.
+- Frontend TypeScript and production build pass. All 16 main API workflow groups pass in isolated data, including registration, borrowing, returns, calendars, mock email, Gemini contracts and multi-KK behavior.
+- Existing account, loan, inventory, college, location, schema-marker and credential files match the pre-restart snapshot.
+- Live website verified: 110 total = 107 available + 3 borrowed at verification.
+
+CLEAN RELEASE ZIP
+The release keeps the UM-EcoBox/ wrapper and all applicable original paths. Original runtime log/report paths are exported as empty/generated placeholders instead of containing private history. The real .env, private media/backups, node_modules, compiler output, caches and temporary logs are excluded. These exclusions do not remove files from the live working folder.
+
+RECOVERY
+Archived cleanup items and pre-edit helper/launcher copies: C:\Users\kwonz\Documents\Codex\2026-12-02\re-a\work\ecobox-cleanup-backup-v47
+Nothing was permanently deleted. Current code and data were not replaced with original-version contents.
+Runtime execution may regenerate ignored compiler/cache/log files; that is normal and does not change the source layout.
+
+ORIGINAL PATH CHECK
+PRESENT: README.md
+PRESENT: ai-studio-app/.env.example
+PRESENT: ai-studio-app/.gitignore
+PRESENT: ai-studio-app/README.md
+PRESENT: ai-studio-app/api/ai.js
+PRESENT: ai-studio-app/api/email.js
+PRESENT: ai-studio-app/index.html
+PRESENT: ai-studio-app/package-lock.json
+PRESENT: ai-studio-app/package.json
+PRESENT: ai-studio-app/public/favicon.svg
+PRESENT: ai-studio-app/scripts/build_campus_geo.py
+PRESENT: ai-studio-app/src/App.tsx
+PRESENT: ai-studio-app/src/components/CampusMap.tsx
+PRESENT: ai-studio-app/src/components/EcoJourney.tsx
+PRESENT: ai-studio-app/src/components/EcoStats.tsx
+PRESENT: ai-studio-app/src/components/EsgReport.tsx
+PRESENT: ai-studio-app/src/components/Footer.tsx
+PRESENT: ai-studio-app/src/components/Header.tsx
+PRESENT: ai-studio-app/src/components/LeagueChart.tsx
+PRESENT: ai-studio-app/src/components/PhotoCapture.tsx
+PRESENT: ai-studio-app/src/components/RemindersPanel.tsx
+PRESENT: ai-studio-app/src/components/agent/AgentChat.tsx
+PRESENT: ai-studio-app/src/components/agent/ToolCards.tsx
+PRESENT: ai-studio-app/src/components/maps/GoogleMapView.tsx
+PRESENT: ai-studio-app/src/components/maps/LiveMap.tsx
+PRESENT: ai-studio-app/src/components/maps/OsmMapView.tsx
+PRESENT: ai-studio-app/src/components/maps/pins.ts
+PRESENT: ai-studio-app/src/components/maps/types.ts
+PRESENT: ai-studio-app/src/components/ui.tsx
+PRESENT: ai-studio-app/src/index.css
+PRESENT: ai-studio-app/src/landing/Background.tsx
+PRESENT: ai-studio-app/src/landing/ChapterNav.tsx
+PRESENT: ai-studio-app/src/landing/DayStory.tsx
+PRESENT: ai-studio-app/src/landing/Faq.tsx
+PRESENT: ai-studio-app/src/landing/ForCommittee.tsx
+PRESENT: ai-studio-app/src/landing/Hero.tsx
+PRESENT: ai-studio-app/src/landing/IdleHint.tsx
+PRESENT: ai-studio-app/src/landing/LiveCampus.tsx
+PRESENT: ai-studio-app/src/landing/PlasticMath.tsx
+PRESENT: ai-studio-app/src/landing/RulesScrubber.tsx
+PRESENT: ai-studio-app/src/landing/WhyEcoBox.tsx
+PRESENT: ai-studio-app/src/landing/storyRoute.ts
+PRESENT: ai-studio-app/src/lib/agent.ts
+PRESENT: ai-studio-app/src/lib/api.ts
+PRESENT: ai-studio-app/src/lib/campus-geo.ts
+PRESENT: ai-studio-app/src/lib/campus.ts
+PRESENT: ai-studio-app/src/lib/chapters.ts
+PRESENT: ai-studio-app/src/lib/demoApi.ts
+PRESENT: ai-studio-app/src/lib/format.ts
+PRESENT: ai-studio-app/src/lib/geo.ts
+PRESENT: ai-studio-app/src/lib/photo.ts
+PRESENT: ai-studio-app/src/lib/session.tsx
+PRESENT: ai-studio-app/src/lib/useCampusGeo.ts
+PRESENT: ai-studio-app/src/main.tsx
+PRESENT: ai-studio-app/src/pages/Admin.tsx
+PRESENT: ai-studio-app/src/pages/Landing.tsx
+PRESENT: ai-studio-app/src/pages/Login.tsx
+PRESENT: ai-studio-app/src/pages/MapPage.tsx
+PRESENT: ai-studio-app/src/pages/Profile.tsx
+PRESENT: ai-studio-app/src/pages/Student.tsx
+PRESENT: ai-studio-app/tsconfig.json
+PRESENT: ai-studio-app/vercel.json
+PRESENT: ai-studio-app/vite.config.ts
+PRESENT: docs/handoff.html
+PRESENT: docs/handoff.pdf
+PRESENT: install-daily-reminders.bat
+PRESENT: java/README.txt
+PRESENT: java/ai_log.txt
+PRESENT: java/chat_messages.txt
+PRESENT: java/chat_sessions.txt
+PRESENT: java/colleges.txt
+PRESENT: java/config.txt
+PRESENT: java/containers.txt
+PRESENT: java/ecobox.jar
+PRESENT: java/esg_report.txt
+PRESENT: java/knowledge.txt
+PRESENT: java/locations.txt
+PRESENT: java/map_data.json
+PRESENT: java/records.txt
+PRESENT: java/reminders-task.bat
+PRESENT: java/reminders_log.txt
+PRESENT: java/run.bat
+PRESENT: java/run.sh
+PRESENT: java/smtp.local.example.txt
+PRESENT: java/src/ecobox/AIHelper.java
+PRESENT: java/src/ecobox/AIServiceException.java
+PRESENT: java/src/ecobox/AccountBlockedException.java
+PRESENT: java/src/ecobox/Admin.java
+PRESENT: java/src/ecobox/AgentContext.java
+PRESENT: java/src/ecobox/AgentSink.java
+PRESENT: java/src/ecobox/AgentTool.java
+PRESENT: java/src/ecobox/BorrowLimitException.java
+PRESENT: java/src/ecobox/BorrowRecord.java
+PRESENT: java/src/ecobox/CampusPlaces.java
+PRESENT: java/src/ecobox/ChatMemoryStore.java
+PRESENT: java/src/ecobox/ChatMessage.java
+PRESENT: java/src/ecobox/ChatSession.java
+PRESENT: java/src/ecobox/College.java
+PRESENT: java/src/ecobox/Container.java
+PRESENT: java/src/ecobox/ContainerUnavailableException.java
+PRESENT: java/src/ecobox/EcoBoxAgent.java
+PRESENT: java/src/ecobox/EcoBoxException.java
+PRESENT: java/src/ecobox/EcoBoxManager.java
+REPLACED (intentional): java/src/ecobox/FacultiesTool.java
+PRESENT: java/src/ecobox/FileStorageManager.java
+PRESENT: java/src/ecobox/FindStallTool.java
+PRESENT: java/src/ecobox/GenerationGuard.java
+PRESENT: java/src/ecobox/ImpactTool.java
+PRESENT: java/src/ecobox/InvalidInputException.java
+PRESENT: java/src/ecobox/InvalidLoginException.java
+PRESENT: java/src/ecobox/InvalidReturnPhotoException.java
+PRESENT: java/src/ecobox/Json.java
+PRESENT: java/src/ecobox/JsonValue.java
+PRESENT: java/src/ecobox/KnowledgeBase.java
+PRESENT: java/src/ecobox/KnowledgeTool.java
+PRESENT: java/src/ecobox/LocationNode.java
+PRESENT: java/src/ecobox/MailHelper.java
+PRESENT: java/src/ecobox/MailServiceException.java
+PRESENT: java/src/ecobox/MainApp.java
+PRESENT: java/src/ecobox/MemoryNote.java
+PRESENT: java/src/ecobox/MyBoxTool.java
+PRESENT: java/src/ecobox/OfflinePlanner.java
+PRESENT: java/src/ecobox/PlanReturnTool.java
+PRESENT: java/src/ecobox/PrepareBorrowTool.java
+PRESENT: java/src/ecobox/RecallNotesTool.java
+PRESENT: java/src/ecobox/Reminder.java
+PRESENT: java/src/ecobox/RouteService.java
+PRESENT: java/src/ecobox/SaveNoteTool.java
+PRESENT: java/src/ecobox/SessionStore.java
+PRESENT: java/src/ecobox/StallInfoTool.java
+PRESENT: java/src/ecobox/Student.java
+PRESENT: java/src/ecobox/TextMatch.java
+PRESENT: java/src/ecobox/ToolException.java
+PRESENT: java/src/ecobox/ToolRegistry.java
+PRESENT: java/src/ecobox/ToolResult.java
+PRESENT: java/src/ecobox/TxtCodec.java
+PRESENT: java/src/ecobox/User.java
+PRESENT: java/src/ecobox/WebServerBridge.java
+PRESENT: java/tool_audit.txt
+PRESENT: java/users.txt
+PRESENT: start-ecobox.bat
+
+CLEAN-ZIP EXECUTION CHECKS
+PASS: Clean archive retains every applicable original path, correct wrapper and relocated setup helper
+PASS: Original runtime log/report formats exist as clean placeholders without private histories
+PASS: Relocated key helper runs from the clean project root without creating or changing credentials
+PASS: Packaged JAR serves the included website and all index assets without node_modules
+PASS: Extracted data reloads with 110 active boxes, 11 hubs and 13 college choices
+PASS: A KK13 student can borrow at KK3 and gets an exact calendar event plus automatic mock email
+PASS: Cross-hub return, photo verification, rewards and inventory still work in the clean extracted project

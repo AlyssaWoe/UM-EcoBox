@@ -1,0 +1,4 @@
+# Legacy reference only. smtp.local.txt is no longer read for credentials.
+# Copy the project-root .env.example to .env instead.
+# Set GMAIL_USER and GMAIL_APP_PASSWORD in that backend-only file or the process environment.
+# Set EXTERNAL_SERVICES_MODE=live and restart Java to enable real delivery.

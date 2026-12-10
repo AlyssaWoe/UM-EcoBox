@@ -1,0 +1,244 @@
+UM ECOBOX REQUIREMENT REVIEW - VERSION 46
+Review date: 3 December 2026 (Malaysia time)
+
+Scope: Assignment.docx attached by the owner, the approved RePACK/KK/security/UI requests in this chat, the local source tree, and representative phone/laptop GUI workflows. The attached document was treated as a requirement reference, not permission to override the owner's later instructions.
+
+PROJECT: work/ecobox-navigation/UM-EcoBox
+LOCAL WEBSITE: http://127.0.0.1:4173/
+
+REQUIREMENT CHECKLIST
+Each row records a requirement, status and evidence. PASS WITH LIMIT/CHECK is deliberately not a claim that the remaining external check has been done.
+
+A01. Java backend
+Status: PASS
+Evidence: MainApp, WebServerBridge and EcoBoxManager remain Java; Java 17-compatible build and real API tests pass.
+
+A02. Java fundamentals
+Status: PASS
+Evidence: Primitive types, strings, expressions, input validation and object creation are used throughout the backend.
+
+A03. Selection
+Status: PASS
+Evidence: if/else business rules and switch-based Scanner role menus are exercised.
+
+A04. Repetition
+Status: PASS
+Evidence: for/while loops handle searching, stock changes, rankings, queues and menus.
+
+A05. Plain arrays with counters; no Java Collections
+Status: PASS
+Evidence: 60 Java source files reviewed; manager, sessions, memory, JSON and preferences use arrays/counters. No collection or external JSON library imports.
+
+A06. Java methods
+Status: PASS
+Evidence: Business rules, input handling, persistence and integrations are separated into named methods.
+
+A07. File I/O and reload after restart
+Status: PASS
+Evidence: Accounts, loans, inventory, colleges, reminders, preferences and chat records persist in documented UTF-8 text files. Restart tests pass. Images are separate assets; browser-only appearance settings are labelled as device preferences.
+
+A08. At least ten Java classes
+Status: PASS
+Evidence: 60 top-level Java source files; no external Java dependencies.
+
+A09. Abstract parent and at least two subclasses
+Status: PASS
+Evidence: Abstract User with Student and Admin subclasses.
+
+A10. Overridden methods and polymorphism
+Status: PASS
+Evidence: User role/dashboard/borrowing/home-path/file-format behavior is overridden and invoked through User references.
+
+A11. Scanner text menu
+Status: PASS
+Evidence: Student/admin login and menus run; invalid menu input is handled, and closing input exits cleanly.
+
+A12. Different roles with working business rules
+Status: PASS
+Evidence: Role-based GUI routes and server checks; one open loan, blocked accounts, stock controls, return validation and committee actions tested.
+
+A13. Mandatory GUI
+Status: PASS
+Evidence: React homepage, login/registration, student, admin, map and profile pages reviewed.
+
+A14. Invalid input and custom exceptions
+Status: PASS
+Evidence: EcoBoxException subclasses cover login, input, stock, limits, blocked accounts, photos, email and AI failures. Negative API and Scanner tests pass.
+
+A15. Class/key-method comments and naming
+Status: PASS
+Evidence: Class documentation and key-method comments present; persistence schema comments corrected and reminder indentation cleaned.
+
+A16. Compiles/runs in IDE or equivalent development setup
+Status: PASS WITH LIMIT
+Evidence: JDK compilation with --release 17, GUI API and both Scanner roles tested. java/README.txt gives NetBeans existing-source settings. A NetBeans UI run is not claimed.
+
+A17. Useful AI feature
+Status: PASS
+Evidence: Ask EcoBox, container-presence image checks, and sustainability summaries retained.
+
+A18. AIHelper String ask(String) entry point
+Status: FIXED / PASS
+Evidence: Streaming chat now passes through ask(String); vision and ordinary summaries already do so. No other Java class sends AI requests directly.
+
+A19. HttpURLConnection HTTP POST and response text
+Status: PASS
+Evidence: All Java AI HTTP requests are centralized in AIHelper using JDK HttpURLConnection.
+
+A20. String-based JSON; no external JSON library
+Status: FIXED / PASS
+Evidence: Custom String/character parser uses arrays; null AI content and trailing invalid JSON are rejected instead of shown as valid replies.
+
+A21. AI key in config.txt
+Status: OWNER-INSTRUCTION EXCEPTION
+Evidence: Assignment asks for config.txt, but the owner explicitly requires backend environment variables. Gemini/Gmail credentials stay in ignored .env/environment variables. Non-secret config.txt settings and evaluator instructions are documented. Lecturer acceptance of this storage difference must be confirmed.
+
+A22. No hardcoded/uploaded real secrets
+Status: PASS
+Evidence: Configured secret values were checked against source, frontend dist, tests and the Java JAR without printing them. .env is ignored and excluded from the release ZIP.
+
+A23. Evaluator configuration instructions
+Status: PASS
+Evidence: java/README.txt, SETUP-MULTI-KK.txt and .env.example explain configuration, mock mode, IDE setup and the key-storage exception.
+
+A24. AIServiceException and usable fallback
+Status: FIXED / PASS
+Evidence: Missing key, unavailable provider, empty/null replies and invalid endpoint configuration produce clear service errors/fallbacks while non-AI workflows continue.
+
+A25. Useful AI replies saved to text log
+Status: FIXED / PASS
+Evidence: ai_log.txt now includes JSON-only provider replies and partial/stopped streaming text; existing text/vision logs and chat history retained.
+
+U01. Automatic borrowing email and exact due date/calendar option
+Status: PASS
+Evidence: Confirmation queue survives failures; exact saved deadline is used in email, Google Calendar link and authorized .ics download. Confirmation is independent of optional daily reminders.
+
+U02. Gemini Flash Lite detects any food container
+Status: PASS WITH DEVICE CHECK
+Evidence: Configurable Gemini Flash-Lite image request checks container presence, not a specific model. Valid JPEG, boolean decision, rejection/failure and replay tests pass. Real camera/provider image accuracy needs a target-device check.
+
+U03. All KK1-KK13 registrations
+Status: PASS
+Evidence: Registration offers all 13 colleges; KK9/KK13 can borrow elsewhere and have no hubs. Faculty account/statistics fields are absent.
+
+U04. Borrow/return at any participating hub
+Status: FIXED / PASS
+Evidence: Ordinary cross-hub returns retained. Committee return now lets the PIC select the receiving hub and counts it exactly once there; non-hub choices are rejected.
+
+U05. Approximately ten boxes per hub and adjustable stock
+Status: PASS
+Evidence: Default 110 total includes borrowed boxes. WITHDRAWN history is excluded; stock reductions/reactivation/increases persist. Existing live total remains 110.
+
+U06. KK map locations, availability and navigation
+Status: PASS WITH CONFIGURATION CHECK
+Evidence: 11 hub markers and KK9/KK13 non-hub markers display configured points. Availability and walking/directions controls work; actual future counters/opening hours must be confirmed before launch.
+
+U07. No faculty features; faculty walking places retained
+Status: PASS
+Evidence: KK tracking/rankings replace faculty tracking. Faculty names remain only as requested campus starting points, alongside full landmark names.
+
+U08. No real API keys required for local evaluation
+Status: PASS
+Evidence: Explicit mock mode handles mail and image results; offline assistant and route estimates work. Mock disclosures remain visible.
+
+U09. Daily reminders and overdue warnings
+Status: FIXED / PASS
+Evidence: Current multi-KK instructions, exact MYT deadline and calendar link replace old KPS/GreenStride wording. Late reminders do not promise on-time points. Repeated checks after the configured Malaysia-time hour retry failed/newly due work; record/day logs prevent duplicates.
+
+U10. Profile reminder setting
+Status: FIXED / PASS
+Evidence: Authenticated GET/POST preferences are saved in student_preferences.txt, survive restart and control daily reminders/warnings. Borrowing confirmations and blocking rules remain automatic.
+
+U11. Honest profile settings and matching avatar
+Status: FIXED / PASS
+Evidence: Header/profile initials match saved display name; compact dashboard preference now changes spacing. Anonymous KK ranking behavior is explained. Announcement preference is explicitly future-use only.
+
+U12. Three-line menu and original page structure
+Status: FIXED / PASS
+Evidence: Existing layout retained; requested RePACK Background, RePACK Objectives, EcoBox Guide and For the Committee labels restored. Existing section links and icons remain.
+
+U13. Approved homepage content
+Status: PRESERVED
+Evidence: Ongoing Warung Skoda pilot, founder description, Why use EcoBox reveal cards and short plastic-impact figures retained. No new content sections were added.
+
+U14. Phone walkthrough and person behavior
+Status: PASS
+Evidence: All four stages at 390x844 measured 343.2x294.8; phone 136x249.78 fits each. Person visible in early stages and absent in step 4; original walking animation code retained.
+
+U15. Dashboard arrangement, dark green cards and chat bubble
+Status: PASS
+Evidence: Walking controls are above the hub selector; desktop Ready card is above Recent boxes. Dark green impact cards retained. Chat popup fits the phone viewport and preserves a draft when minimized.
+
+U16. Map/profile back-to-dashboard links
+Status: PASS
+Evidence: Authenticated users have a dashboard link; guest map has none. Both role layouts and profile navigation reviewed.
+
+U17. KK counts, ranking entries and crowns
+Status: PASS
+Evidence: Completed KK transactions only; old pilot records stay archived. All 13 KK ranking rows remain, including zeros; chart top-three crowns retained. Map crowns exclude KK9/KK13.
+
+U18. Correct overdue totals
+Status: FIXED / PASS
+Evidence: Java provides boxesOverdue from saved dueTime; admin and Scanner labels no longer treat a 24-hour loan as overdue.
+
+U19. Reliable backend connection/session behavior
+Status: FIXED / PASS
+Evidence: Local Java outages cannot silently simulate borrows/returns in browser demo data. Expired protected sessions update the interface, and a stale request cannot remove a newer login. Explicit static-host demo remains available.
+
+U20. Return UI and photo choices
+Status: PASS WITH DEVICE CHECK
+Evidence: Centered phone return dialog offers Open camera and Choose photo; confirm is disabled without a valid photo. No actual camera or private photo was used in this audit.
+
+U21. Phone admin layout
+Status: FIXED / PASS
+Evidence: Constrained grid tracks keep the table inside its scrolling card. No page-width overflow at 390px or 320px.
+
+TEST EVIDENCE
+
+16 Java API workflow groups: tests/WORKFLOW-RESULTS.txt
+9 KK consistency groups: tests/KK-CONSISTENCY-RESULTS-v32.txt
+9 chat/provider groups, including one live Gemini synthetic exchange: tests/AI-CHAT-RESULTS-v31.txt
+25 assignment-focused groups: tests/REQUIREMENT-AUDIT-RESULTS-v46.txt
+8 browser failure/session regressions: tests/BROWSER-REQUIREMENT-RESULTS-v46.txt
+12 campus/browser demo regressions: tests/KK-BROWSER-RESULTS-v46.txt
+14 responsive/manual browser review groups: tests/WEBSITE-BROWSER-RESULTS-v46.txt
+Java 17-compatible compilation and frontend TypeScript/production build passed.
+Current secret values were checked against 167 source/build/test files and Java JAR contents, with no values printed or found outside the ignored configuration.
+
+LIVE DATA PRESERVATION
+
+Installed tested version 46 JAR and prebuilt frontend. Before updating, the previous JAR and text data were backed up outside the project to work/ecobox-pre-v46-data.
+After restart, users.txt, records.txt, containers.txt, locations.txt and colleges.txt matched the backup byte for byte.
+Live verification: 110 total = 107 available + 3 borrowed; 2 overdue; 3 completed KK cycles; 90 g avoided. These are the values at verification, not fixed future totals.
+Real Gemini and mail configuration remain enabled. Existing .env was not changed. All registration/borrow/return/notification preference mutations in this audit used isolated temporary or work/requirement-ui-v46 data.
+
+REMAINING CHECKS / DELIBERATE LIMITS
+
+1. The assignment's config.txt secret-storage rule differs from the owner's explicit environment-variable rule. The secure environment/.env approach is retained and documented; confirm lecturer acceptance if literal config.txt grading is mandatory.
+2. Actual camera access and real-image recognition accuracy must be checked in the target browser/device. Camera permission settings were not changed and no personal return photo was uploaded for this review.
+3. This audit did not send test emails to real student inboxes. Mock delivery, durable queue/retry behavior and calendar contents were tested; Gmail is configured on the running site. Verify delivery/spam placement with a genuine authorized borrow.
+4. Live reminders require the Java process to stay running (or the existing scheduled reminder launcher). Extracted ZIPs intentionally have placeholders and default to mock mode until configured.
+5. Hub points/opening hours and the committee contact retain configured values; confirm exact future counter locations and replace any placeholder contact before public launch. Walking distances are labelled estimates when routing services are unavailable; Google walking navigation links remain usable.
+6. Announcements are not currently sent; their profile preference is clearly labelled for future use. Registration, ordinary return and unblocked-account emails were not requested and are not automatically sent.
+7. Profile photos/display appearance stay on the current browser/device as stated in the UI; daily email preferences are now backend-persisted.
+8. JDK compilation and executable roles were tested. NetBeans-specific UI operation has not been performed; setup instructions are included.
+
+MAIN PAGES / CODE ENTRY POINTS
+
+/ - ai-studio-app/src/pages/Landing.tsx (sections in src/landing)
+/login - src/pages/Login.tsx (login and all-KK registration)
+/student - src/pages/Student.tsx (borrow/return, impact and chat)
+/map - src/pages/MapPage.tsx (hubs, starting points, rankings, directions)
+/profile - src/pages/Profile.tsx (appearance, KK, notification preferences)
+/admin - src/pages/Admin.tsx (stock, overdue cases, reminders, photos, reports)
+java/src/ecobox/MainApp.java - startup and Scanner menus
+java/src/ecobox/WebServerBridge.java - HTTP API and static GUI serving
+java/src/ecobox/EcoBoxManager.java - business rules and plain-array data
+java/src/ecobox/AIHelper.java - sole Java AI request gateway
+java/src/ecobox/BorrowEmailOutbox.java and MailHelper.java - automatic confirmation delivery
+java/src/ecobox/StudentPreferences.java - saved daily reminder preference
+
+Source requirement document: C:\Users\kwonz\Downloads\Assignment.docx
+
+STRUCTURE FOLLOW-UP (VERSION 47)
+The private setup helper now resides in java/src/ecobox/SetupGemini.java, bringing the source-file count to 61; the count of 60 above describes the v46 audit. Superseded result snapshots are archived outside the project. Current runners/results remain. See STRUCTURE-COMPARISON.txt for the path/format comparison and cleanup record.

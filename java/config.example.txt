@@ -1,0 +1,6 @@
+# Safe example only. Copy these settings into private java/config.txt.
+# Never commit or include a real key in a submitted ZIP.
+GEMINI_API_KEY=your_gemini_api_key
+EXTERNAL_SERVICES_MODE=live
+AUTO_EMAIL=on
+AUTO_EMAIL_HOUR=9
