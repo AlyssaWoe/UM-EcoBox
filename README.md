@@ -1,6 +1,7 @@
 # UM EcoBox (RePACK)
 
 **Live Demo:** [https://um-ecobox.vercel.app/](https://um-ecobox.vercel.app/)
+**Access the report, demo video, and submission ZIP file here:** [https://drive.google.com/drive/folders/1cVeMHVUC_vaKWivvPlJFe8N786YKlizF?usp=drive_link](https://drive.google.com/drive/folders/1cVeMHVUC_vaKWivvPlJFe8N786YKlizF?usp=drive_link)
 
 A campus reusable food-container borrowing and return system for **Universiti Malaya** (Java JDK 17+ backend + React frontend).
 
